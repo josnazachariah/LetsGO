@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+       <link rel="shortcut icon" href="icon-travel.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book-now.css" />
+</head>
+<body>
+
+<div class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid align-items-center">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="Kerala Tourism Logo" class="navbar-logo">
+    </a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" target="_blank" href="index.html">Home</a>
+      <a class="nav-link" target="_blank" href="contactus.html">Contact Us</a>
+      <a class="nav-link active" aria-current="page"  href="booknow.html">Book Now</a>
+    </div>
+  </div>
+</div>
+
+
+    <div class="booking-wrapper">
+        <div class="container-fluid h-100">
+            <div class="row h-100">
+                <div class="col-lg-6 d-none d-lg-flex booking-image-container">
+                    <div class="booking-image-content text-black text-center">
+                        <h1 class="display-4 fw-bold mb-3">Your Adventure Awaits</h1>
+                        <p class="lead mb-4">
+                            Reserve your slice of paradise in Kerala. We'll handle the details while you prepare to create unforgettable memories.
+                        </p>
+                        <a href="packages.html" class="btn btn-outline-dark btn-lg rounded-pill fw-bold">Explore Packages</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-flex align-items-center justify-content-center py-5">
+                    <div class="booking-form-card p-5 shadow-lg w-100">
+                        <h2 class="text-center text-dark fw-bold mb-4">Book Your Trip</h2>
+                        <form id="bookingForm" class="booking-form needs-validation" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label text-dark">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                    <div class="invalid-feedback">Please enter your first name.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label text-dark">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                    <div class="invalid-feedback">Please enter your last name.</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label text-dark">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label text-dark">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                                <div class="invalid-feedback">Please enter your phone number.</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="startDate" class="form-label text-dark">Start Date</label>
+                                    <input type="date" class="form-control" id="startDate" required>
+                                    <div class="invalid-feedback">Please select a start date.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="endDate" class="form-label text-dark">End Date</label>
+                                    <input type="date" class="form-control" id="endDate" required>
+                                    <div class="invalid-feedback">Please select an end date.</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="destination" class="form-label text-dark">Preferred Destination</label>
+                                <select class="form-select" id="destination" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option>Backwaters</option>
+                                    <option>Hill Stations</option>
+                                    <option>Beaches</option>
+                                    <option>Culture & Heritage</option>
+                                    <option>Nature & Wildlife</option>
+                                    <option>Offbeat/Adventure</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a destination.</div>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill">Confirm Booking</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<footer class="footer bg-dark text-white pt-5">
+  <div class="container text-center">
+
+    <!-- Logo -->
+    <div class="logo-container mb-3">
+      <a href="index.html">
+        <img src="logo.png" alt="Kerala Tourism Logo" class="footer-logo">
+      </a>
+    </div>
+
+    <!-- Description -->
+    <p class="footer-desc mb-4">
+      Discover the beauty of Kerala. From backwaters to beaches, we've got your perfect getaway covered.
+    </p>
+
+    <!-- Quick Links -->
+    <ul class="footer-links list-inline mb-4">
+      <li class="list-inline-item"><a target="_blank" href="index.html">Home</a></li>
+      <li class="list-inline-item"><a target="_blank" href="contactus.html">Contact Us</a></li>
+      <li class="list-inline-item"><a target="_blank" href="booknow.html">Book Now</a></li>
+    </ul>
+    
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom text-center py-3">
+    <p class="mb-0">© 2025 KERALA. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+       // New JavaScript for redirection
+(function () {
+    'use strict';
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        } else {
+            // Prevent default form submission
+            event.preventDefault(); 
+            
+            // In a real application, you'd send data to a server here.
+            // For this demo, we just redirect.
+            
+            // Redirect the user to the confirmation page
+            window.location.href = 'confirmation.html';
+        }
+        form.classList.add('was-validated');
+    }, false);
+})();
+    </script>
+</body>
+</html>

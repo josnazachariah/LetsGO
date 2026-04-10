@@ -1,0 +1,279 @@
+/* Reset and full height setup */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Force Bootstrap carousel full screen */
+.carousel {
+  height: 100%;
+}
+
+.carousel-item {
+  height: 100vh;
+}
+
+/* Video layout */
+.video-container {
+  position: relative;
+  width: 100vw;
+  height: 85vh;
+  overflow: hidden;
+}
+
+.video-container video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+/* ✅ Custom for only the first video */
+.video-container .carousel-item:first-child video {
+  object-position: center bottom; /* shows more of the bottom part */
+}
+
+
+
+
+
+
+.carousel-caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3); /* Optional overlay */
+  text-align: start;
+  margin-bottom: 80px;
+ 
+}
+
+.carousel-caption h2 {
+  font-size: 3.8rem;
+  font-weight: bold;
+  text-shadow: 5px 10px 10px rgba(0,0,0,0.7);
+    user-select: none !important;
+  pointer-events: none !important;
+  caret-color: transparent !important;
+
+}
+
+.carousel-caption p {
+  font-size: 2.2rem;
+  text-shadow: 5px 10px 8px rgba(0,0,0,0.6);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+
+
+
+
+
+
+.sec-2{
+    font-family: sans-serif;
+  align-items: center;
+padding-bottom: 150px;
+}
+
+
+.heading-home{
+  padding-top: 150px;
+  text-align: center;
+  color: darkgreen;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+   font-size: 3.8rem;
+  font-weight: bold;
+  text-shadow: 5px 10px 10px rgba(0,0,0,0.7);
+}
+
+
+
+
+.card-vertical-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 50px;
+  padding: 20px;
+  text-align: space-between;
+  flex-wrap: center;
+  justify-content: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+  margin-top: 30px;
+}
+
+.card:hover {
+  transform: scale(1.08);
+}
+
+.card-image-container {
+  position: relative;
+}
+
+.card-image-container img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* overlay visible initially */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: background 0.4s ease;
+}
+
+.overlay-text,
+.visit-btn, .visit-btn1, .visit-btn2, .visit-btn3, .visit-btn4, .visit-btn5, .visit-btn6 {
+  position: absolute;
+  font-size: 24px;
+  transition: opacity 0.4s ease;
+}
+
+/* ✅ Initial state */
+.overlay-text {
+  color: white;
+  opacity: 1;
+}
+
+.visit-btn1, .visit-btn2, .visit-btn3, .visit-btn4, .visit-btn5, .visit-btn6 {
+  padding: 10px 20px;
+  background: white;
+  color: black;
+  border: none;
+  font-weight: bold;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ✅ On hover: fade text out, fade button in, remove overlay bg */
+.card:hover .overlay {
+  background: transparent;
+}
+
+.card:hover .overlay-text {
+  opacity: 0;
+}
+
+.card:hover .visit-btn , .card:hover .visit-btn1, .card:hover .visit-btn2, .card:hover .visit-btn3, .card:hover .visit-btn4, .card:hover .visit-btn5, .card:hover .visit-btn6 {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+
+
+
+
+
+.card-long{
+  min-width: 1300px;
+  max-height: 900px ;
+  margin-left: 107px;
+  margin-top: 100px;
+}
+
+
+
+
+.card-mid{
+    min-width: 630px;
+  margin-top: 100px;
+    gap: 180px;
+  text-align: space-between;
+  flex-wrap: center;
+  justify-content: center;
+}
+
+
+
+
+
+.logo-container {
+  position: relative;
+  top: 14px;
+  left: 6%;
+  transform: translateX(-50%);
+  z-index: 10; /* above video */
+}
+
+.carousel-logo {
+  width: 100px; /* adjust size as needed */
+  height: auto;
+}
+
+
+.logo1{
+  padding-left: 150px;
+}
+
+.navbar{
+  padding-left: 600px;
+}
+
+
+.map-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ margin-top: 30px;
+ margin-bottom: 150px;
+}
+
+.map-button {
+  display: inline-block;
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  border-radius: 12px;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.map-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala Tourist Map</title>
+<link rel="shortcut icon" href="icon-travel.png" type="image/x-icon">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet Routing Machine CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+
+  <style>
+    body { margin:0; padding:0; font-family: Arial, sans-serif; }
+    #map { height: 100vh; width: 100%; }
+
+    /* Back button styling */
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: rgba(0, 123, 255, 0.8);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .back-button:hover {
+      background-color: rgba(0, 123, 255, 1);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+
+
+  
+<!-- Back Button -->
+<a href="index.html" class="back-button">← Back</a>
+
+<!-- Map -->
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<!-- Leaflet Routing Machine JS -->
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script>
+  // Kerala map bounds
+  const keralaBounds = [[7.5, 74.5], [12.5, 77.5]];
+  const map = L.map('map', { maxBounds: keralaBounds, maxZoom: 18 }).fitBounds(keralaBounds);
+
+  // OSM tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Tourist spots
+  const locations = [
+    { name:"Alleppey Backwaters", lat:9.4981, lng:76.3388, desc:"Houseboat cruises and scenic backwaters" },
+    { name:"Munnar", lat:10.0892, lng:77.0595, desc:"Tea plantations and misty hills" },
+    { name:"Kochi", lat:9.9312, lng:76.2673, desc:"Colonial architecture and Chinese fishing nets" },
+    { name:"Thekkady", lat:9.6010, lng:77.2035, desc:"Wildlife sanctuary with elephants" },
+    { name:"Varkala", lat:8.7395, lng:76.7161, desc:"Cliff-side beaches and sunsets" }
+  ];
+
+  // Add markers
+  locations.forEach(loc => {
+    L.marker([loc.lat, loc.lng]).addTo(map)
+      .bindPopup(`<b>${loc.name}</b><br>${loc.desc}`);
+  });
+
+  // Draw route between first three locations
+  L.Routing.control({
+    waypoints: [
+      L.latLng(locations[0].lat, locations[0].lng),
+      L.latLng(locations[1].lat, locations[1].lng),
+      L.latLng(locations[2].lat, locations[2].lng)
+    ],
+    routeWhileDragging: true,
+    show: true,
+    router: L.Routing.osrmv1({
+      serviceUrl: 'https://router.project-osrm.org/route/v1',
+      profile: 'car' // can change to 'bike' or 'foot'
+    }),
+    createMarker: function() { return null; } // hide default markers
+  }).addTo(map);
+
+  // Optional: show user location
+  map.locate({ setView: false, maxZoom: 12 });
+  map.on('locationfound', function(e) {
+    L.circle([e.latitude, e.longitude], { radius: 500, color:'blue', fillColor:'#30f', fillOpacity:0.3 })
+      .addTo(map).bindPopup("You are here").openPopup();
+  });
+  map.on('locationerror', function() { console.log("Could not get user location"); });
+</script>
+
+</body>
+</html>
